@@ -6,7 +6,5 @@
 
 Entry for [128 Big Numbers Divisor Sum: Fastest Python](https://make.fun/bounty/u-anhtan7d123-128-big-numbers-divisor-sum-fastest-2c5e1063).
 
-`main.py` reads N then N integers up to 2^62-1 and prints the sum of all
-positive divisors of each. Small factors are stripped first, primality uses
-deterministic Miller-Rabin bases for 64-bit integers, and hard composites
-split with Pollard-Brent. Sigma comes from the prime factorization.
+`main.py` reads the case in /input and writes divisor sums to /output:
+small-factor stripping, deterministic Miller-Rabin, Pollard-Brent.
