@@ -45,7 +45,7 @@ def sigma(n):
  for p,e in o.items():t*=(pow(p,e+1)-1)//(p-1)
  return t
 I=os.getenv("MAKEFUN_INPUT_DIR","/input");O=os.getenv("MAKEFUN_OUTPUT_DIR","/output")
-os.makedirs(O,exist_ok=True)
+os.makedirs(O,exist_ok=1)
 for f in os.listdir(I):
  if f[-3:]==".in":
   d=open(I+"/"+f,"rb").read().split()[1:];c={}
