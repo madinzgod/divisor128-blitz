@@ -1,15 +1,12 @@
 import os
 from math import gcd,isqrt
-B=(2,325,9375,28178,450775,9780504,1795265022)
 S=(2,3,5,7,11,13,17,19,23,29,31,37)
 def prime(n):
  for p in S:
   if n%p==0:return n==p
  d,s=n-1,0
  while d%2==0:d//=2;s+=1
- for a in B:
-  a%=n
-  if a==0:continue
+ for a in S:
   x=pow(a,d,n)
   if x in(1,n-1):continue
   for _ in range(s-1):
@@ -37,30 +34,26 @@ def rho(n):
   if g!=n:return g
   c+=1
 def factor(n,o):
- if n==1:return
- if prime(n):o[n]=o.get(n,0)+1;return
- r=isqrt(n)
- if r*r==n:factor(r,o);factor(r,o);return
- d=rho(n);factor(d,o);factor(n//d,o)
+ if n>1:
+  if prime(n):o[n]=o.get(n,0)+1
+  elif isqrt(n)**2==n:factor(isqrt(n),o);factor(isqrt(n),o)
+  else:d=rho(n);factor(d,o);factor(n//d,o)
 def sigma(n):
  o={}
  for p in S:
   while n%p==0:o[p]=o.get(p,0)+1;n//=p
-  if n==1:break
- if n>1:factor(n,o)
+ factor(n,o)
  t=1
  for p,e in o.items():t*=(pow(p,e+1)-1)//(p-1)
  return t
-ind=os.environ.get("MAKEFUN_INPUT_DIR","/input")
-outd=os.environ.get("MAKEFUN_OUTPUT_DIR","/output")
-os.makedirs(outd,exist_ok=True)
-for name in os.listdir(ind):
- if name.endswith(".in"):
-  data=open(os.path.join(ind,name),"rb").read().split()
-  cache={}
+I=os.environ.get("MAKEFUN_INPUT_DIR","/input");O=os.environ.get("MAKEFUN_OUTPUT_DIR","/output")
+os.makedirs(O,exist_ok=True)
+for f in os.listdir(I):
+ if f.endswith(".in"):
+  c={}
   lines=[]
-  for tok in data[1:]:
+  for tok in open(os.path.join(I,f),"rb").read().split()[1:]:
    x=int(tok)
-   if x not in cache:cache[x]=sigma(x)
-   lines.append(str(cache[x]))
-  open(os.path.join(outd,name[:-3]+".out"),"w").write("\n".join(lines)+"\n")
+   if x not in c:c[x]=sigma(x)
+   lines.append(str(c[x]))
+  open(os.path.join(O,f[:-3]+".out"),"w").write("\n".join(lines)+"\n")
