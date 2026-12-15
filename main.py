@@ -1,6 +1,6 @@
 import os
 from math import gcd,isqrt
-S=(2,3,5,7,11,13,17,19,23,29,31,37)
+S=2,3,5,7,11,13,17,19,23,29,31,37
 def prime(n):
  for p in S:
   if n%p==0:return n==p
@@ -42,18 +42,15 @@ def sigma(n):
  o={}
  for p in S:
   while n%p==0:o[p]=o.get(p,0)+1;n//=p
- factor(n,o)
- t=1
+ factor(n,o);t=1
  for p,e in o.items():t*=(pow(p,e+1)-1)//(p-1)
  return t
-I=os.environ.get("MAKEFUN_INPUT_DIR","/input");O=os.environ.get("MAKEFUN_OUTPUT_DIR","/output")
+I=os.getenv("MAKEFUN_INPUT_DIR","/input");O=os.getenv("MAKEFUN_OUTPUT_DIR","/output")
 os.makedirs(O,exist_ok=True)
 for f in os.listdir(I):
- if f.endswith(".in"):
+ if f[-3:]==".in":
   c={}
-  lines=[]
-  for tok in open(os.path.join(I,f),"rb").read().split()[1:]:
+  for tok in open(I+"/"+f,"rb").read().split()[1:]:
    x=int(tok)
    if x not in c:c[x]=sigma(x)
-   lines.append(str(c[x]))
-  open(os.path.join(O,f[:-3]+".out"),"w").write("\n".join(lines)+"\n")
+  open(O+"/"+f[:-3]+".out","w").write("\n".join(str(c[int(t)])for t in open(I+"/"+f,"rb").read().split()[1:])+"\n")
