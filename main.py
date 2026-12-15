@@ -4,8 +4,7 @@ S=2,3,5,7,11,13,17,19,23,29,31,37
 def prime(n):
  for p in S:
   if n%p==0:return n==p
- d,s=n-1,0
- while d%2==0:d//=2;s+=1
+ d=n-1;s=(d&-d).bit_length()-1;d>>=s
  for a in S:
   x=pow(a,d,n)
   if x in(1,n-1):continue
@@ -49,8 +48,8 @@ I=os.getenv("MAKEFUN_INPUT_DIR","/input");O=os.getenv("MAKEFUN_OUTPUT_DIR","/out
 os.makedirs(O,exist_ok=True)
 for f in os.listdir(I):
  if f[-3:]==".in":
-  c={}
-  for tok in open(I+"/"+f,"rb").read().split()[1:]:
+  d=open(I+"/"+f,"rb").read().split()[1:];c={}
+  for tok in d:
    x=int(tok)
    if x not in c:c[x]=sigma(x)
-  open(O+"/"+f[:-3]+".out","w").write("\n".join(str(c[int(t)])for t in open(I+"/"+f,"rb").read().split()[1:])+"\n")
+  open(O+"/"+f[:-3]+".out","w").write("\n".join(str(c[int(t)])for t in d)+"\n")
