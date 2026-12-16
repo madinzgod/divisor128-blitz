@@ -1,55 +1,20 @@
-import os
-from math import gcd,isqrt
+import os,math
 S=2,3,5,7,11,13,17,19,23,29,31,37
-def prime(n):
- for p in S:
-  if n%p==0:return n==p
+def P(n):
  d=n-1;s=(d&-d).bit_length()-1;d>>=s
- for a in S:
-  x=pow(a,d,n)
-  if x in(1,n-1):continue
-  for _ in range(s-1):
-   x=x*x%n
-   if x==n-1:break
-  else:return False
- return True
-def rho(n):
- if n%2==0:return 2
- c=1
- while True:
-  y,r,q,g=c+1,1,1,1
-  while g==1:
-   x=y
-   for _ in range(r):y=(y*y+c)%n
-   k=0
-   while k<r and g==1:
-    ys=y
-    for _ in range(min(128,r-k)):y=(y*y+c)%n;q=q*abs(x-y)%n
-    g=gcd(q,n);k+=128
-   r*=2
-  if g==n:
-   g=1
-   while g==1:ys=(ys*ys+c)%n;g=gcd(abs(x-ys),n)
-  if g!=n:return g
-  c+=1
-def factor(n,o):
- if n>1:
-  if prime(n):o[n]=o.get(n,0)+1
-  elif isqrt(n)**2==n:factor(isqrt(n),o);factor(isqrt(n),o)
-  else:d=rho(n);factor(d,o);factor(n//d,o)
-def sigma(n):
- o={}
+ return all((x:=pow(a,d,n))in(1,n-1)or any((x:=x*x%n)==n-1 for _ in[0]*~-s)for a in S)
+def R(n):
+ for c in range(99):
+  x=y=d=1
+  while d<2:x=(x*x+c)%n;y=(y*y+c)%n;y=(y*y+c)%n;d=math.gcd(x-y,n)
+  if d<n:return d
+def s(n):
+ L=[];A=L.append;t=1
+ F=lambda n:n>1 and(A(n)if P(n)else(F(d:=R(n)),F(n//d)))
  for p in S:
-  while n%p==0:o[p]=o.get(p,0)+1;n//=p
- factor(n,o);t=1
- for p,e in o.items():t*=(pow(p,e+1)-1)//(p-1)
+  while n%p<1:A(p);n//=p
+ F(n)
+ for p in{*L}:t*=(p**(L.count(p)+1)-1)//(p-1)
  return t
-I=os.getenv("MAKEFUN_INPUT_DIR","/input");O=os.getenv("MAKEFUN_OUTPUT_DIR","/output")
-os.makedirs(O,exist_ok=1)
-for f in os.listdir(I):
- if f[-3:]==".in":
-  d=open(I+"/"+f,"rb").read().split()[1:];c={}
-  for tok in d:
-   x=int(tok)
-   if x not in c:c[x]=sigma(x)
-  open(O+"/"+f[:-3]+".out","w").write("\n".join(str(c[int(t)])for t in d)+"\n")
+os.chdir('/input');f=os.listdir()[0];d=open(f).read().split()[1:]
+open('/output/'+f[:-2]+'out','w').write('\n'.join(str(s(int(t)))for t in d)+'\n')
