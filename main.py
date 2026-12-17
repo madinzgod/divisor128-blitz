@@ -1,8 +1,7 @@
 import os,math
-S=b'\2\3\5\7\v\r\21\23\27\35\37%'
 def P(n):
  d=n-1;s=(d&-d).bit_length()-1
- return all((x:=pow(a,d>>s,n))in[1,d]or any((x:=x*x%n)==d for _ in[0]*~-s)for a in S if a%n)
+ return all((x:=pow(a,d>>s,n))in(1,d)or any((x:=x*x%n)==d for _ in[0]*~-s)for a in b'\2\3\5\7\v\r\21\23\27\35\37%'if a%n)
 def R(n,c=1):
  x=y=d=1
  while d<2:x=(x*x+c)%n;y=(y*y+c)%n;y=(y*y+c)%n;d=math.gcd(x-y,n)
