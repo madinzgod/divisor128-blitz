@@ -6,7 +6,7 @@ def R(n,c=1):
  x=y=d=1
  while d<2:x=(x*x+c)%n;y=(y*y+c)%n;y=(y*y+c)%n;d=math.gcd(x-y,n)
  return d if d<n else R(n,c+1)
-F=lambda n:2 if n%2<1 else n if P(n)else F(R(n))
+F=lambda n:n%2<1 and 2 or n if P(n)else F(R(n))
 def s(n):
  if n<2:return 1
  p=F(n);q=p
